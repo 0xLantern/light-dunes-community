@@ -1,0 +1,26 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    { "source": "/courses", "has": [{ "type": "header", "key": "user-agent", "value": "(?i).*(facebookexternalhit|facebot|whatsapp|twitterbot|slackbot|linkedinbot|telegrambot|discordbot|skypeuripreview|pinterest|embedly|redditbot|applebot).*" }], "destination": "/api/community?action=share&path=/courses" },
+    { "source": "/courses/:slug/:rest*", "has": [{ "type": "header", "key": "user-agent", "value": "(?i).*(facebookexternalhit|facebot|whatsapp|twitterbot|slackbot|linkedinbot|telegrambot|discordbot|skypeuripreview|pinterest|embedly|redditbot|applebot).*" }], "destination": "/api/community?action=share&path=/courses/:slug" },
+    { "source": "/courses/:slug", "has": [{ "type": "header", "key": "user-agent", "value": "(?i).*(facebookexternalhit|facebot|whatsapp|twitterbot|slackbot|linkedinbot|telegrambot|discordbot|skypeuripreview|pinterest|embedly|redditbot|applebot).*" }], "destination": "/api/community?action=share&path=/courses/:slug" },
+    { "source": "/workshops", "has": [{ "type": "header", "key": "user-agent", "value": "(?i).*(facebookexternalhit|facebot|whatsapp|twitterbot|slackbot|linkedinbot|telegrambot|discordbot|skypeuripreview|pinterest|embedly|redditbot|applebot).*" }], "destination": "/api/community?action=share&path=/workshops" },
+    { "source": "/certificate/:id", "has": [{ "type": "header", "key": "user-agent", "value": "(?i).*(facebookexternalhit|facebot|whatsapp|twitterbot|slackbot|linkedinbot|telegrambot|discordbot|skypeuripreview|pinterest|embedly|redditbot|applebot).*" }], "destination": "/api/community?action=share&path=/certificate/:id" },
+    { "source": "/for/:aud(churches|nonprofits|teams)", "has": [{ "type": "header", "key": "user-agent", "value": "(?i).*(facebookexternalhit|facebot|whatsapp|twitterbot|slackbot|linkedinbot|telegrambot|discordbot|skypeuripreview|pinterest|embedly|redditbot|applebot).*" }], "destination": "/api/community?action=share&path=/for/:aud" },
+    { "source": "/((?!api/|assets/).*)", "destination": "/index.html" }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "Strict-Transport-Security", "value": "max-age=63072000; includeSubDomains" }
+      ]
+    },
+    { "source": "/((?!embed/).*)", "headers": [{ "key": "Content-Security-Policy", "value": "default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; frame-src https://www.youtube-nocookie.com https://player.vimeo.com; media-src 'self' blob:; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests" }] },
+    { "source": "/embed/(.*)", "headers": [{ "key": "Content-Security-Policy", "value": "default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; frame-src https://www.youtube-nocookie.com https://player.vimeo.com; media-src 'self' blob:; connect-src 'self'; form-action 'self'; frame-ancestors *; upgrade-insecure-requests" }] },
+    { "source": "/admin", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }, { "key": "Cache-Control", "value": "no-store" }] }
+  ],
+  "crons": [{ "path": "/api/community?action=workshop-tick", "schedule": "0 5 * * *" }]
+}

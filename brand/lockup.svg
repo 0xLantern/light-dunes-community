@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 48" width="280" height="48" role="img" aria-label="Light Dunes">
+  <title>Light Dunes</title>
+  <rect x="2" y="2" width="44" height="44" rx="12" fill="#1F6F6B"/>
+  <circle cx="31" cy="17" r="5.5" fill="#E9A23B"/>
+  <path d="M6 33c6-6 11-6 17-3s12 3 19-3v9a8 8 0 0 1-8 8H14a8 8 0 0 1-8-8z" fill="#D9B98A"/>
+  <text x="60" y="34" font-family="Fraunces, Georgia, serif" font-weight="600" font-size="30" fill="#3B2A1D">Light Dunes</text>
+</svg>

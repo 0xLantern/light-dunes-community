@@ -1,0 +1,175 @@
+<title>Light Dunes Brand</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=DM+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: one calm column on sand, like a page in a community handbook; sections separated by dune lines, not boxes. */
+:root {
+  --bg: #FAF5EC; --surface: #FFFDF8; --fg: #3B2A1D; --soft: #3b2a1dbd; --faint: #3b2a1d8a; --line: #3b2a1d1f;
+  --accent: #9A5222; --tint: #f3ece0; --do: #3f7a4a; --dont: #b0412e;
+  --display: "Fraunces", Georgia, serif; --body: "DM Sans", system-ui, sans-serif; --mono: ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #1C1510; --surface: #261D16; --fg: #F3E7D4; --soft: #f3e7d4bf; --faint: #f3e7d48a; --line: #f3e7d421;
+  --accent: #E9A23B; --tint: #2c2016; --do: #7cc28a; --dont: #f08a74; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #1C1510; --surface: #261D16; --fg: #F3E7D4; --soft: #f3e7d4bf; --faint: #f3e7d48a; --line: #f3e7d421;
+  --accent: #E9A23B; --tint: #2c2016; --do: #7cc28a; --dont: #f08a74; color-scheme: dark }
+
+body { background: var(--bg); color: var(--fg); font: 400 16px/1.6 var(--body); padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+main { max-width: 880px; margin: 0 auto; padding-block: 48px 72px; display: grid; gap: 64px; }
+h1, h2, h3 { font-family: var(--display); font-weight: 600; text-wrap: balance; margin: 0; line-height: 1.15; }
+h2 { font-size: clamp(1.6rem, 3.5vw, 2.1rem); }
+h3 { font-size: 1.15rem; }
+p { margin: 0; max-width: 65ch; }
+.eyebrow { font: 600 .75rem/1 var(--body); letter-spacing: .12em; text-transform: uppercase; color: var(--faint); }
+section { display: grid; gap: 20px; min-width: 0; }
+.dune { display: block; height: 14px; width: 100%; color: var(--line); }
+.lede { color: var(--soft); font-size: 1.05rem; }
+
+.hero { display: grid; gap: 22px; }
+.lockup { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.lockup svg { width: 76px; height: 76px; flex: none; }
+.lockup h1 { font-size: clamp(2.4rem, 7vw, 3.8rem); letter-spacing: -.01em; }
+.tagline { font: italic 500 clamp(1.2rem, 3vw, 1.5rem)/1.3 var(--display); color: var(--accent); }
+
+.icons { display: flex; align-items: flex-end; gap: 28px; flex-wrap: wrap; }
+.icons figure { margin: 0; display: grid; gap: 8px; justify-items: start; }
+.icons figcaption, .meta { font: 400 .78rem/1.3 var(--mono); color: var(--faint); }
+.rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+.rule { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px; display: grid; gap: 6px; min-width: 0; }
+.rule b { font-weight: 600; }
+.do b { color: var(--do); } .dont b { color: var(--dont); }
+
+.swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; }
+.sw { display: grid; gap: 6px; align-content: start; min-width: 0; }
+.chip { height: 84px; border-radius: 12px; border: 1px solid var(--line); }
+.sw h3 { font-size: 1rem; }
+.sw p { font-size: .85rem; color: var(--soft); }
+
+.type { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
+.specimen { display: grid; gap: 8px; min-width: 0; }
+.big-d { font: 600 3rem/1 var(--display); }
+.big-b { font: 500 2.6rem/1 var(--body); }
+
+.tbl { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font: 600 .75rem/1 var(--body); letter-spacing: .1em; text-transform: uppercase; color: var(--faint); }
+td:first-child { width: 50%; }
+
+.split { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.panel { border-radius: 14px; padding: 18px; display: grid; gap: 8px; min-width: 0; background: var(--surface); border: 1px solid var(--line); }
+.panel.inside { background: var(--tint); }
+.quote { font: italic 500 1.05rem/1.4 var(--display); }
+
+.mail { background: #FFFDF8; color: #3B2A1D; border: 1px solid var(--line); border-radius: 14px; padding: 22px; display: grid; gap: 12px; max-width: 520px; }
+.mail .hdr { font-size: .85rem; color: #3b2a1d8a; border-bottom: 1px solid #3b2a1d1f; padding-bottom: 10px; display: grid; gap: 2px; }
+.btn { justify-self: start; background: #9A5222; color: #fff; border-radius: 999px; padding: 10px 18px; font-weight: 600; font-size: .95rem; }
+.mail .sig { font: italic 500 1rem var(--display); color: #B5642A; }
+footer { color: var(--faint); font-size: .85rem; }
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="tile" viewBox="0 0 48 48">
+    <rect x="2" y="2" width="44" height="44" rx="12" fill="#1F6F6B"/>
+    <circle cx="31" cy="17" r="5.5" fill="#E9A23B"/>
+    <path d="M6 33c6-6 11-6 17-3s12 3 19-3v9a8 8 0 0 1-8 8H14a8 8 0 0 1-8-8z" fill="#D9B98A"/>
+  </symbol>
+  <symbol id="dune" viewBox="0 0 880 14" preserveAspectRatio="none">
+    <path d="M0 10 C120 2 220 2 330 8 S560 13 660 6 S820 4 880 9" fill="none" stroke="currentColor" stroke-width="2"/>
+  </symbol>
+</svg>
+
+<main>
+  <header class="hero">
+    <p class="eyebrow">Brand guide · v1 · December 2026</p>
+    <div class="lockup">
+      <svg role="img" aria-label="Light Dunes icon"><use href="#tile"/></svg>
+      <h1>Light Dunes</h1>
+    </div>
+    <p class="tagline">Many grains, one dune.</p>
+    <p class="lede">Light Dunes Community brings together people who work in tech across the UAE: developers, AI engineers, IT, digital marketing, software and apps, serving each other and the churches here. This page is for anyone making slides, posts or printouts in our name.</p>
+  </header>
+
+  <svg class="dune" aria-hidden="true"><use href="#dune"/></svg>
+
+  <section aria-labelledby="h-icon">
+    <p class="eyebrow">The icon</p>
+    <h2 id="h-icon">A sun over a dune, on an oasis tile</h2>
+    <p class="lede">Use the tile on its own wherever space is tight: app icons, profile pictures, favicons. Next to text, use the lockup.</p>
+    <div class="icons">
+      <figure><svg width="128" height="128" role="img" aria-label="Icon at 128 pixels"><use href="#tile"/></svg><figcaption>App icon</figcaption></figure>
+      <figure><svg width="64" height="64" role="img" aria-label="Icon at 64 pixels"><use href="#tile"/></svg><figcaption>Profile · 64</figcaption></figure>
+      <figure><svg width="32" height="32" role="img" aria-label="Icon at 32 pixels"><use href="#tile"/></svg><figcaption>Sidebar · 32</figcaption></figure>
+      <figure><svg width="16" height="16" role="img" aria-label="Icon at 16 pixels"><use href="#tile"/></svg><figcaption>Favicon · 16</figcaption></figure>
+    </div>
+    <div class="rules">
+      <div class="rule do"><b>Do</b><p>Leave clear space around the tile of at least a quarter of its width.</p></div>
+      <div class="rule dont"><b>Don't</b><p>Recolour the tile, add a cross or other symbols to it, or stretch it.</p></div>
+      <div class="rule dont"><b>Don't</b><p>Use oasis teal anywhere else. It belongs to the icon alone.</p></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-colour">
+    <p class="eyebrow">Colour</p>
+    <h2 id="h-colour">Dawn over the dunes</h2>
+    <p class="lede">Warm sand with a rising sun. Use clay deep for buttons and small links; plain clay is too light for small text on white.</p>
+    <div class="swatches">
+      <div class="sw"><div class="chip" style="background:#FAF5EC"></div><h3>Sand light</h3><p class="meta">#FAF5EC</p><p>Backgrounds.</p></div>
+      <div class="sw"><div class="chip" style="background:#D9B98A"></div><h3>Sand</h3><p class="meta">#D9B98A</p><p>Dunes and quiet fills.</p></div>
+      <div class="sw"><div class="chip" style="background:#E9A23B"></div><h3>Sun gold</h3><p class="meta">#E9A23B</p><p>Highlights; the accent in dark mode.</p></div>
+      <div class="sw"><div class="chip" style="background:#B5642A"></div><h3>Clay</h3><p class="meta">#B5642A</p><p>Large text and accents.</p></div>
+      <div class="sw"><div class="chip" style="background:#9A5222"></div><h3>Clay deep</h3><p class="meta">#9A5222</p><p>Buttons and links. White on it reads at 5.8:1.</p></div>
+      <div class="sw"><div class="chip" style="background:#3B2A1D"></div><h3>Ink brown</h3><p class="meta">#3B2A1D</p><p>Text.</p></div>
+      <div class="sw"><div class="chip" style="background:#1F6F6B"></div><h3>Oasis teal</h3><p class="meta">#1F6F6B</p><p>The icon tile only.</p></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-type">
+    <p class="eyebrow">Type</p>
+    <h2 id="h-type">Two faces, both free from Google Fonts</h2>
+    <div class="type">
+      <div class="specimen"><span class="big-d">Aa</span><h3>Fraunces 600</h3><p>Headings, the wordmark and the tagline (in italic). Use it for titles, not paragraphs.</p></div>
+      <div class="specimen"><span class="big-b">Aa</span><h3 style="font-family:var(--body)">DM Sans 400–600</h3><p>Everything else: body text, buttons, labels and the small print on slides.</p></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-voice">
+    <p class="eyebrow">Voice</p>
+    <h2 id="h-voice">Sound like a colleague</h2>
+    <p class="lede">The person who stays after the meetup to help you ship. Warm, short and practical, with plain verbs: build, serve, help, show up, thank you.</p>
+    <div class="tbl"><table>
+      <thead><tr><th scope="col">Write</th><th scope="col">Not</th></tr></thead>
+      <tbody>
+        <tr><td>A church in Sharjah needs help rebuilding its website this month.</td><td>Exciting opportunity to leverage your AV skills!</td></tr>
+        <tr><td>Thank you for showing up.</td><td>We're so incredibly grateful for your amazing contribution!!</td></tr>
+        <tr><td>Offer to help</td><td>Get started now</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section aria-labelledby="h-rule">
+    <p class="eyebrow">Public and inside</p>
+    <h2 id="h-rule">Quiet in public, open inside</h2>
+    <p class="lede">Anything someone can see before signing in stays free of faith language: the sign-in page, page titles, emails, sender names, domains and social accounts. "Church" is fine. Inside the app, among members, speak freely.</p>
+    <div class="split">
+      <div class="panel"><p class="eyebrow">Public</p><p><b>People in tech, serving across the UAE.</b></p><p class="quote">Many grains, one dune.</p></div>
+      <div class="panel inside"><p class="eyebrow">Inside, after sign-in</p><p><b>A tech community for Christians and churches in the UAE.</b></p><p class="quote">"You are the light of the world." Matthew 5:14</p></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-mail">
+    <p class="eyebrow">Email</p>
+    <h2 id="h-mail">Emails count as public</h2>
+    <p class="lede">Inbox previews are seen by others, so every email follows the quiet rule. Close with the tagline, not a verse.</p>
+    <div class="mail">
+      <div class="hdr"><span>From: Light Dunes</span><span>Subject: Your sign-in link</span></div>
+      <p>Tap below to open Light Dunes. The link works for 15 minutes.</p>
+      <span class="btn">Open Light Dunes</span>
+      <p class="sig">Many grains, one dune.</p>
+    </div>
+  </section>
+
+  <footer>Source files (icon, wordmark, lockup, colour tokens, voice guide) live in the app's repository, in the <code>brand/</code> folder.</footer>
+</main>
